@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MovieMagicDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/MovieMagic_Users",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/MovieMagic_Movies",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/MovieMagic_Shows",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/MovieMagic_Shows/index/*",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/MovieMagic_Bookings",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/MovieMagic_Bookings/index/*"
+      ]
+    },
+    {
+      "Sid": "MovieMagicSNSBookingAlerts",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish",
+        "sns:Subscribe",
+        "sns:SetSubscriptionAttributes"
+      ],
+      "Resource": "arn:aws:sns:<AWS_REGION>:<ACCOUNT_ID>:MovieMagic-Booking-Confirmations"
+    }
+  ]
+}

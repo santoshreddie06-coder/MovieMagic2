@@ -1,0 +1,24 @@
+MOVIEMAGIC THEATRE ASSIGNMENT FIX
+
+This patch fixes two causes of movies not appearing under their theatres in Admin:
+1. The theatre summary previously received only the latest 40 showtimes. Older but still active theatre/movie relationships could therefore be hidden.
+2. Existing movie records created before theatre assignments were stored may not have a theater_ids field. Opening Admin now rebuilds missing theatre_ids from existing active showtime records and saves them.
+
+New movie workflow:
+- The Add New Movie form now shows theatre checkboxes instead of a Ctrl-select multi-select box.
+- The current city theatres are preselected. Tick/untick theatres to choose where the movie should appear.
+- If no theatre checkbox is submitted, the backend safely assigns the movie to theatres in the selected city; it does not silently save an unassigned movie.
+- The success message confirms the number of assigned theatres.
+- A movie must still have showtimes scheduled before customers can book it.
+
+INSTALLATION
+1. Stop the Flask server with Ctrl+C.
+2. Extract this ZIP.
+3. Copy app.py into your existing MovieMagic_SQLite_Local folder, replacing the old app.py.
+4. Copy templates/admin_dashboard.html into the existing templates folder, replacing that file.
+5. Do NOT replace or delete .env, .venv, moviemagic.db, or static/theater_catalog.json.
+6. Start the app with:
+   .\.venv\Scripts\python.exe app.py
+7. Open Admin. Existing movie-to-theatre links are repaired from the saved showtimes when the dashboard loads.
+
+No database file is included or overwritten.

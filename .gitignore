@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+*.pem
+*.ppk
+credentials.json
+
+# Python Virtual Environments & Caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local Data, Logs & OS Files
+*.log
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+
+# Generated Artifacts
+*.zip
+*.pdf

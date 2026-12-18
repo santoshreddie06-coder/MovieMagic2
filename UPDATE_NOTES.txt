@@ -1,0 +1,25 @@
+Movie Magic update
+
+- Add movie poster upload to Admin > Add New Movie. JPG/PNG/WEBP, max 8 MB.
+- Uploaded posters display on homepage movie cards and movie detail pages.
+- Added a backend endpoint for replacing a movie poster.
+- Removed the city-wide “All [city]” quick filter from the Movies page.
+
+Install by copying the included app.py and templates folder into your existing project.
+Keep your existing .env, .venv and moviemagic.db. Back up before replacing files.
+
+Movie poster and theatre image update (December 2026)
+-----------------------------------------------------
+- Admin can upload and replace theatre images from the Theatres management table.
+- Admin can upload a theatre image while adding a new theatre.
+- Theatre image paths are stored in the SQLite `theater_media` table.
+- Admin can upload and replace posters for existing movies.
+- Movie posters continue to be stored on each movie record in SQLite.
+- Posters are displayed on movie cards, theatre Now Showing listings, movie details,
+  seat selection, and the M-Ticket confirmation page.
+- Removed the standalone Movies navigation link; the movie catalogue and booking
+  routes remain available from the home page and theatre/movie links.
+- Image uploads are limited to JPG/JPEG, PNG, and WEBP, checked against file
+  signatures, and capped at 8 MB.
+- The seat map now presents the screen at the front and orders seat rows from
+  the front row toward the rear rows.

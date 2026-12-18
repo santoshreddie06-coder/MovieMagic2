@@ -1,0 +1,21 @@
+MovieMagic 360 Theatre View + Theatre Photo Upload Fix
+
+Included files:
+- app.py: saves theatre photo uploads, passes theatre details to seat selection, and adds safe theatre deletion.
+- templates/admin_dashboard.html: photo upload when creating a theatre, upload/change controls for existing theatres, and a Delete Theatre action.
+- templates/theatres.html: displays uploaded theatre photos on the public Theatres page.
+- templates/seat_selection.html: interactive 360-degree simulated auditorium viewer; selecting a seat updates the viewpoint; drag to look around horizontally and vertically.
+
+Install:
+1. Stop Flask with Ctrl+C.
+2. Back up your project folder.
+3. Copy the included app.py into the project root.
+4. Copy the included templates files into your templates folder, replacing the matching files.
+5. Keep .env, .venv, moviemagic.db, and static/theater_catalog.json. The app creates static/uploads/theatres automatically when you upload a photo.
+6. Start with: .\.venv\Scripts\python.exe app.py
+
+Image uploads: JPG/JPEG/PNG/WEBP, maximum 8 MB. Theatre photo metadata is stored in static/theater_catalog.json; image files are stored under static/uploads/theatres/.
+
+Delete Theatre: removes the theatre from the public catalogue and movie assignment lists, deactivates its future showtimes, and preserves past showtimes and booking records. Confirm carefully; the catalogue deletion cannot be undone without restoring a backup.
+
+The 360-degree view is an interactive CSS 3D illustration of a cinema auditorium, not a photographic 360 scan or an exact architectural model.
